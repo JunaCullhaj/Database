@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HR Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">HR Management</div>
+      <div class="user-info" id="userInfo"></div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-section">
+          <button class="nav-btn" data-view="users">Users</button>
+          <button class="nav-btn" data-view="roles">Roles</button>
+          <button class="nav-btn" data-view="permissions">Permissions</button>
+          <button class="nav-btn" data-view="logs">Audit Logs</button>
+        </div>
+      </aside>
+
+      <section class="content" id="content">
+        <div class="card" id="loginCard">
+          <h1>Login</h1>
+          <form id="loginForm">
+            <label>
+              Username
+              <input name="username" type="text" required />
+            </label>
+            <label>
+              Password
+              <input name="password" type="password" required />
+            </label>
+            <button type="submit" class="btn">Sign In</button>
+            <div class="message" id="loginMessage"></div>
+          </form>
+        </div>
+
+        <div id="views" class="hidden">
+          <section id="view-users" class="view">
+            <div class="view-header">
+              <h2>Users</h2>
+              <button class="btn" id="btnNewUser">New user</button>
+            </div>
+            <div id="usersTableContainer"></div>
+          </section>
+
+          <section id="view-roles" class="view hidden">
+            <div class="view-header">
+              <h2>Roles</h2>
+              <button class="btn" id="btnNewRole">New role</button>
+            </div>
+            <div id="rolesTableContainer"></div>
+          </section>
+
+          <section id="view-permissions" class="view hidden">
+            <div class="view-header">
+              <h2>Permissions</h2>
+            </div>
+            <div id="permissionsTableContainer"></div>
+          </section>
+
+          <section id="view-logs" class="view hidden">
+            <div class="view-header">
+              <h2>Audit Logs</h2>
+            </div>
+            <div id="logsTableContainer"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>HR Dashboard Demo</span>
+    </footer>
+  </div>
+
+  <template id="tableTemplate">
+    <table class="table">
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+  </template>
+
+  <div id="modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modalTitle"></h3>
+        <button class="btn icon" data-close="true">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button class="btn" data-close="true">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
